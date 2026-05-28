@@ -1,0 +1,192 @@
+---
+const cards = [
+  {
+    title: 'Web Development',
+    color: 'blue',
+    icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>`,
+    desc: 'Membangun website modern dan responsif dengan performa optimal.',
+    items: ['Website Company Profile', 'Landing Page', 'E-Commerce', 'Custom Website'],
+  },
+  {
+    title: 'UI/UX & Design',
+    color: 'purple',
+    icon: `<svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+    desc: 'Merancang antarmuka yang intuitif dan pengalaman pengguna terbaik.',
+    items: ['UI/UX Design', 'Wireframe & Prototype', 'Design System', 'Branding & Identity'],
+  },
+  {
+    title: 'Android & Web App',
+    color: 'green',
+    icon: `<svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 9H6.4v8.2c0 .72.58 1.3 1.3 1.3h.9V22h2.1v-3.5h2.6V22h2.1v-3.5h.9c.72 0 1.3-.58 1.3-1.3V9ZM8.45 5.36 6.78 3.69l-.9.9 1.8 1.8A5.72 5.72 0 0 0 6.4 9h11.2a5.72 5.72 0 0 0-1.28-2.61l1.8-1.8-.9-.9-1.67 1.67A5.54 5.54 0 0 0 12 4.1c-1.34 0-2.56.47-3.55 1.26ZM9 7.5a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm6 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5ZM4.8 9H2.7v7.2c0 .58.47 1.05 1.05 1.05s1.05-.47 1.05-1.05V9Zm16.5 0h-2.1v7.2c0 .58.47 1.05 1.05 1.05s1.05-.47 1.05-1.05V9Z"/></svg>`,
+    desc: 'Membangun aplikasi Android dan Web App yang fungsional & efisien.',
+    items: ['Android App (Kotlin)', 'Web App (Dashboard)', 'API Integration', 'Cross Platform Solution'],
+  },
+];
+
+const strengths = ['Fokus pada kualitas & detail', 'Desain modern & responsif', 'Kode bersih & scalable', 'Komunikatif & tepat waktu'];
+---
+
+<section class="about" id="about">
+  <div class="container about-inner">
+    <div class="about-left">
+      <p class="section-label">Tentang Saya</p>
+      <h2 class="section-title">Membangun solusi digital<br />dengan desain yang bermakna.</h2>
+      <p class="about-desc">
+        Saya adalah seorang Web Developer & Designer yang memiliki minat besar dalam dunia teknologi
+        dan desain antarmuka. Selain itu, saya juga berpengalaman dalam pengembangan aplikasi Android
+        dan Web App untuk berbagai kebutuhan bisnis.
+      </p>
+      <ul class="about-list">
+        {strengths.map((item) => (
+          <li>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            {item}
+          </li>
+        ))}
+      </ul>
+      <a href="#contact" class="btn-primary about-cta">
+        Lebih Lanjut
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="about-right glass-card">
+      {cards.map((card) => (
+        <article class="about-card">
+          <div class={`service-icon ${card.color}`} set:html={card.icon} />
+          <h3>{card.title}</h3>
+          <p>{card.desc}</p>
+          <ul class="service-list">
+            {card.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.about {
+  padding: 52px 0 58px;
+  background: rgba(8, 15, 26, 0.74);
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 0.82fr 1.36fr;
+  gap: 54px;
+  align-items: center;
+}
+
+.about-desc {
+  max-width: 440px;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.78;
+  margin: 18px 0 20px;
+}
+
+.about-list {
+  display: grid;
+  gap: 11px;
+}
+
+.about-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.about-list svg {
+  color: var(--accent-blue);
+}
+
+.about-cta {
+  margin-top: 24px;
+}
+
+.about-right {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0;
+  overflow: hidden;
+}
+
+.about-card {
+  min-height: 300px;
+  padding: 28px 24px 26px;
+}
+
+.about-card + .about-card {
+  border-left: 1px solid var(--border);
+}
+
+.service-icon {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.service-icon.blue { color: var(--accent-blue); background: rgba(79, 140, 255, 0.16); }
+.service-icon.purple { color: var(--accent-purple); background: rgba(139, 92, 246, 0.15); }
+.service-icon.green { color: var(--accent-green); background: rgba(85, 208, 109, 0.15); }
+
+.about-card h3 {
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.about-card p {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.service-list {
+  display: grid;
+  gap: 9px;
+}
+
+.service-list li {
+  position: relative;
+  padding-left: 10px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.service-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@media (max-width: 1000px) {
+  .about-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .about-right {
+    grid-template-columns: 1fr;
+  }
+
+  .about-card + .about-card {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+</style>

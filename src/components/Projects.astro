@@ -1,0 +1,243 @@
+---
+const projects = [
+  {
+    title: 'Company Profile',
+    type: 'Website',
+    color: '#4f8cff',
+    desc: 'Website company profile modern dan responsif.',
+    tech: 'React, Tailwind, Framer Motion',
+    thumb: 'profile',
+  },
+  {
+    title: 'E-Commerce Store',
+    type: 'Website',
+    color: '#4f8cff',
+    desc: 'Website e-commerce dengan fitur lengkap dan pembayaran.',
+    tech: 'Laravel, MySQL, Midtrans',
+    thumb: 'shop',
+  },
+  {
+    title: 'Task Manager App',
+    type: 'Web App',
+    color: '#8b5cf6',
+    desc: 'Aplikasi manajemen tugas berbasis web.',
+    tech: 'React, Node.js, MongoDB',
+    thumb: 'task',
+  },
+  {
+    title: 'Finance Tracker',
+    type: 'Android App',
+    color: '#55d06d',
+    desc: 'Aplikasi Android untuk mencatat keuangan harian.',
+    tech: 'Kotlin, Room, Firebase',
+    thumb: 'finance',
+  },
+  {
+    title: 'Chat App',
+    type: 'Web App',
+    color: '#8b5cf6',
+    desc: 'Aplikasi chat real-time berbasis web.',
+    tech: 'Next.js, Socket.io, Tailwind',
+    thumb: 'chat',
+  },
+];
+---
+
+<section class="projects" id="projects">
+  <div class="container">
+    <div class="projects-header">
+      <div>
+        <p class="section-label">Projects</p>
+        <h2 class="section-title">Beberapa proyek pilihan.</h2>
+      </div>
+      <a href="#" class="btn-outline">
+        Lihat Semua Proyek
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="projects-grid">
+      {projects.map((project) => (
+        <article class="project-card glass-card">
+          <div class={`project-thumb ${project.thumb}`}>
+            <div class="mock-window">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mock-lines">
+              <i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">
+              <h3>{project.title}</h3>
+              <span style={`color:${project.color}; background:${project.color}1f`}>{project.type}</span>
+            </div>
+            <p>{project.desc}</p>
+            <small>{project.tech}</small>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+.projects {
+  padding: 58px 0 62px;
+  background: rgba(8, 15, 26, 0.88);
+}
+
+.projects-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-light);
+}
+
+.project-thumb {
+  position: relative;
+  height: 125px;
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.project-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+}
+
+.profile::before { background: linear-gradient(135deg, rgba(104, 136, 180, 0.35), rgba(24, 30, 46, 0.75)), radial-gradient(circle at 78% 20%, #c79874, transparent 18%), linear-gradient(120deg, #2c2231, #111d32); }
+.shop::before { background: linear-gradient(135deg, #f7f7f2, #e8f5ff); }
+.task::before { background: linear-gradient(135deg, #101827, #1c2d50); }
+.finance::before { background: linear-gradient(90deg, #f4fbff 0 32%, #18315c 32% 66%, #eaf5ff 66%); }
+.chat::before { background: linear-gradient(135deg, #0f172a, #181f33 58%, #0d111e); }
+
+.mock-window,
+.mock-lines {
+  position: relative;
+  z-index: 1;
+}
+
+.mock-window {
+  height: 16px;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.mock-window span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.shop .mock-window span,
+.finance .mock-window span {
+  background: rgba(30, 48, 76, 0.28);
+}
+
+.mock-lines {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.mock-lines i {
+  height: 12px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.mock-lines i:nth-child(1) { width: 72%; }
+.mock-lines i:nth-child(2) { width: 48%; }
+.mock-lines i:nth-child(3) { width: 88%; }
+.mock-lines i:nth-child(4) { width: 60%; }
+
+.shop .mock-lines i,
+.finance .mock-lines i {
+  background: rgba(58, 87, 131, 0.18);
+}
+
+.project-info {
+  padding: 14px 14px 17px;
+}
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.project-meta h3 {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.project-meta span {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.project-info p {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 11px;
+}
+
+.project-info small {
+  display: block;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1120px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .projects-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

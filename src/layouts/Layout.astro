@@ -1,0 +1,19 @@
+---
+import '../styles/global.css';
+
+const { title = 'Masdaus - Web Developer & Designer' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Masdaus - Web Developer, Designer & Android App Developer" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
